@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-12 col-md-6">
+    <img src="{{ p.image_url }}" class="img-fluid rounded" alt="product">
+  </div>
+  <div class="col-12 col-md-6">
+    <h2>{{ p.title }}</h2>
+    <p class="text-secondary mb-1">{{ p.category or '—' }}</p>
+    <h4 class="text-success">₹{{ '%.2f'|format(p.price) }}</h4>
+    <p class="mt-3">{{ p.description }}</p>
+    <p class="text-muted">Seller: {{ p.username or 'Anonymous' }}</p>
+    {% if me and me.id != p.user_id %}
+    <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">
+      <button class="btn btn-success">Add to Cart</button>
+    </form>
+    {% elif not me %}
+      <a href="{{ url_for('login') }}" class="btn btn-outline-success">Login to Buy</a>
+    {% else %}
+      <div class="alert alert-info">This is your listing.</div>
+      <a href="{{ url_for('product_edit', pid=p.id) }}" class="btn btn-outline-primary">Edit Listing</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
